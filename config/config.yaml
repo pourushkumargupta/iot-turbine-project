@@ -1,0 +1,70 @@
+# ============================================
+# Wind Turbine MLOps Configuration
+# ============================================
+
+# AWS Configuration
+aws:
+  region: "us-east-1"
+  workgroup: "default-workgroup"
+  database: "dev"
+
+# Redshift Tables
+tables:
+  sensor: "public.windturbine_sensor_data"
+  maintenance: "public.windturbine_maintenance"
+
+# Data Paths
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  models: "outputs/models"
+
+# File Names
+files:
+  sensor_data: "windturbine_data.csv"
+  maintenance_data: "windturbine_maintenance.csv"
+  merged_data: "final_merge_dataset.csv"
+  features: "windturbine_features.csv"
+
+# Feature Store Configuration
+feature_store:
+  prefix: "windturbine-predictive-maintenance"
+  feature_group_prefix: "windturbine-fg"
+
+# Feature Engineering Settings
+features:
+  sensor_columns:
+    - "turbine_id"
+    - "timestamp"
+    - "hub_speed"
+    - "power"
+    - "wind_speed"
+    - "geartemp"
+    - "generatortemp"
+  
+  maintenance_columns:
+    - "downtime_minutes"
+    - "failure_status"
+  
+  target_column: "failure_status"
+
+# Model Training Settings
+model:
+  test_size: 0.2
+  random_state: 42
+  
+  # XGBoost parameters
+  xgboost:
+    max_depth: 5
+    eta: 0.2
+    objective: "binary:logistic"
+    num_round: 100
+    
+  # Random Forest parameters
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    
+  # Logistic Regression parameters
+  logistic_regression:
+    max_iter: 1000

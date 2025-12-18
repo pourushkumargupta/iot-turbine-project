@@ -1,0 +1,19 @@
+# AWS & SageMaker
+boto3>=1.26.0
+sagemaker>=2.100.0
+
+# Data Processing
+pandas>=1.5.0
+numpy>=1.23.0
+
+# Machine Learning
+scikit-learn>=1.2.0
+xgboost>=1.7.0
+
+# Visualization
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# Utilities
+PyYAML>=6.0
+python-dateutil>=2.8.0
